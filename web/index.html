@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vCard QR Generator</title>
+  <meta name="description" content="Create a scannable QR code that adds your contact details to any phone. Free, private, works offline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">vCard QR Generator</h1>
+      <p class="app__subtitle">
+        Fill in the details, generate a QR code, and download it. Anyone who scans it
+        can save the contact instantly — perfect for a digital business card or print.
+      </p>
+    </header>
+
+    <div class="layout">
+      <!-- Form -->
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="panel__heading">Contact details</h2>
+        <form id="vcard-form" class="form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Patricia" />
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Magalhães" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="organization">Company</label>
+            <input id="organization" name="organization" type="text" autocomplete="organization" placeholder="NeuralMind" />
+          </div>
+
+          <div class="field">
+            <label for="title">Job title</label>
+            <input id="title" name="title" type="text" autocomplete="organization-title" placeholder="CEO" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+55 19 98144 4999" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="patricia@neuralmind.ai" />
+          </div>
+
+          <div class="field">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="url" autocomplete="url" placeholder="https://neuralmind.ai" />
+          </div>
+
+          <p id="form-error" class="form__error" role="alert" hidden></p>
+
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary">Generate QR code</button>
+            <button type="reset" class="btn btn--ghost" id="reset-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Preview -->
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <h2 id="preview-heading" class="panel__heading">Preview</h2>
+
+        <div class="preview">
+          <div id="qr-container" class="qr" aria-live="polite">
+            <div class="qr__placeholder" id="qr-placeholder">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM18 18h3v3h-3z" />
+              </svg>
+              <span>Your QR code will appear here</span>
+            </div>
+          </div>
+
+          <div class="preview__actions" id="download-actions" hidden>
+            <button type="button" class="btn btn--primary" id="download-png">Download PNG</button>
+            <button type="button" class="btn btn--outline" id="download-svg">Download SVG</button>
+            <button type="button" class="btn btn--ghost" id="new-btn">Generate another</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app__footer">
+      <p>Everything runs in your browser — no data is ever uploaded or stored.</p>
+    </footer>
+  </main>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

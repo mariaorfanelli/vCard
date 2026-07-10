@@ -1,0 +1,17 @@
+# Generated QR output from the Python batch script
+*_vcard_qr.png
+*_vcard_qr.svg
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
