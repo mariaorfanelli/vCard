@@ -21,17 +21,19 @@ leaves the page.**
 
 ## Quick start
 
-The app is a set of static files in the [`web/`](web/) folder. Because browsers
-restrict scripts on `file://` pages, serve the folder over a local HTTP server:
+The app is a **single self-contained file** — [`web/index.html`](web/index.html) —
+with the CSS, JavaScript, and QR library all inlined. Just **open it in your
+browser** (double-click the file) and it works. No server, no build step, no
+install.
+
+Prefer to run it on a local server (e.g. to mirror how it behaves when hosted)?
+Any static server works:
 
 ```bash
 # From the project root
 python -m http.server 5173 --directory web
+# then open http://localhost:5173
 ```
-
-Then open <http://localhost:5173> in your browser.
-
-Any static server works — for example `npx serve web` if you prefer Node.
 
 ## Deploy (GitHub Pages)
 
@@ -39,9 +41,10 @@ This app is perfect for free static hosting:
 
 1. Push the repository to GitHub.
 2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, set the source to your default branch and the
-   `/web` folder (or move the contents of `web/` to the repo root first).
-4. Your generator will be live at `https://<username>.github.io/<repo>/`.
+3. Under **Build and deployment**, set the source to your default branch. Since the
+   app lives in `web/`, the live URL will be `https://<username>.github.io/<repo>/web/`.
+   To serve it from the root instead, move `web/index.html` to the repository root.
+4. Your generator will be live at that URL.
 
 ## How it works
 
@@ -53,19 +56,15 @@ This app is perfect for free static hosting:
    for the PNG export so the download is crisp at any size.
 
 The QR encoding uses [`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator)
-by Kazuhiko Arase (MIT), vendored in [`web/vendor/qrcode.js`](web/vendor/qrcode.js)
-so the app has no external runtime dependencies.
+by Kazuhiko Arase (MIT), inlined directly into `index.html` so the app has no
+external runtime dependencies and works fully offline.
 
 ## Project structure
 
 ```
 vCard/
-├── web/                     # The web app (deploy this folder)
-│   ├── index.html           # Markup + form
-│   ├── styles.css           # Styling
-│   ├── app.js               # vCard building, QR generation, downloads
-│   └── vendor/
-│       └── qrcode.js         # Vendored QR library (MIT)
+├── web/
+│   └── index.html           # The whole app — CSS, JS, and QR library inlined
 ├── generate_vcard_qr.py     # Optional: batch-generate codes from a Python list
 ├── requirements.txt         # Python dependency for the batch script
 └── README.md
