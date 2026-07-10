@@ -8,7 +8,7 @@ address book — ideal for a digital business card, an email signature, or print
 Everything runs entirely in the browser. **No server, no build step, no data ever
 leaves the page.**
 
-> Tip: add a screenshot of the app at `docs/screenshot.png` and it will show up here.
+![vCard QR Generator](docs/screenshot.png)
 
 ## Features
 
